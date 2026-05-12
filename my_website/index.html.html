@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leilani's Cravings POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f6f1eb;
+color:#2d1a10;
+overflow-x:hidden;
+}
+
+#loginSection{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(rgba(15,10,8,.82),rgba(15,10,8,.88)),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.login-box{
+width:90%;
+max-width:420px;
+padding:40px;
+border-radius:30px;
+background:rgba(25,15,10,.72);
+backdrop-filter:blur(12px);
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+.login-logo{
+width:130px;
+height:130px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #fff2e8;
+margin-bottom:18px;
+}
+
+.login-box h1{
+font-family:'Pacifico',cursive;
+font-size:2.4rem;
+color:#fff3e7;
+margin-bottom:10px;
+}
+
+.login-box p{
+color:#e9d6c6;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:14px;
+border:none;
+border-radius:15px;
+margin-top:12px;
+background:#fffdfa;
+font-size:1rem;
+}
+
+button{
+border:none;
+padding:14px;
+border-radius:14px;
+background:linear-gradient(135deg,#8d4f21,#5b2d11);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+.container{
+display:none;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:260px;
+height:100vh;
+padding:22px;
+background:linear-gradient(180deg,#4a240f,#2b1309);
+overflow-y:auto;
+}
+
+.logo{
+font-family:'Pacifico',cursive;
+font-size:2rem;
+color:#fff7ef;
+text-align:center;
+margin-bottom:30px;
+}
+
+.menu-item{
+padding:16px;
+margin-bottom:14px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+color:white;
+font-weight:500;
+cursor:pointer;
+transition:.25s;
+}
+
+.menu-item:hover{
+background:linear-gradient(135deg,#9b5d2d,#6b3515);
+transform:translateX(5px);
+}
+
+.main{
+margin-left:260px;
+padding:28px;
+}
+
+.flex{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:20px;
+}
+
+.small-box,.card{
+background:#fffdfa;
+padding:24px;
+border-radius:25px;
+box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+
+.small-box h3{
+color:#6b4b35;
+margin-bottom:10px;
+}
+
+.small-box p{
+font-size:1.8rem;
+font-weight:700;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+.card h2{
+margin-bottom:16px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #eee2d7;
+text-align:left;
+font-size:.93rem;
+}
+
+th{
+background:#faf1ea;
+}
+
+.content-section{
+display:none;
+}
+
+#dashboardHome{
+display:block;
+}
+
+.low-stock{
+color:#b10000;
+font-weight:700;
+}
+
+@media(max-width:900px){
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.main{
+margin-left:0;
+padding:18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginSection">
+<div class="login-box">
+<img src="images/logo.png" class="login-logo">
+<h1>Leilani's Cravings</h1>
+<p>POS & Inventory System</p>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()" style="width:100%;margin-top:15px;">Login</button>
+</div>
+</div>
+
+<div class="container" id="mainWebsite">
+
+<div class="sidebar">
+<div class="logo">Leilani's</div>
+
+<div class="menu-item" onclick="showSection('dashboardHome')">🏠 Dashboard</div>
+<div class="menu-item" onclick="showSection('posSection')">🛒 POS System</div>
+<div class="menu-item" onclick="showSection('inventorySection')">📦 Inventory</div>
+<div class="menu-item" onclick="showSection('paymentSection')">💳 Online Payments</div>
+<div class="menu-item" onclick="showSection('analyticsSection')">📈 Analytics</div>
+<div class="menu-item" onclick="showSection('settingsSection')">⚙ Settings</div>
+<div class="menu-item" onclick="logout()">🚪 Logout</div>
+</div>
+
+<div class="main">
+
+<div id="dashboardHome" class="content-section">
+<div class="flex">
+<div class="small-box">
+<h3>Total Sales</h3>
+<p id="salesTotal">₱0</p>
+</div>
+
+<div class="small-box">
+<h3>Total Profit</h3>
+<p id="profitTotal">₱0</p>
+</div>
+
+<div class="small-box">
+<h3>Low Stock Items</h3>
+<p id="lowStockCount">0</p>
+</div>
+</div>
+
+<div class="card">
+<h2>📌 Best Selling Items</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Sold</th>
+</tr>
+</thead>
+<tbody id="bestSellingTable"></tbody>
+</table>
+</div>
+</div>
+
+<div id="posSection" class="content-section">
+<div class="card">
+<h2>🛒 Mall Style POS</h2>
+
+<button onclick="startOrder()" style="width:100%;margin-bottom:15px;">Start New Order</button>
+
+<input type="text" id="scanBarcode" placeholder="Scan Barcode" oninput="scanItem()">
+
+<div id="cartArea" style="display:none;">
+
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="cartTable"></tbody>
+</table>
+
+<h2 style="margin-top:20px;">Total: <span id="grandTotal">₱0</span></h2>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;">
+<button onclick="setPayment('Cash')" style="flex:1;">💵 Cash</button>
+<button onclick="setPayment('GCash')" style="flex:1;">📲 GCash</button>
+<button onclick="setPayment('Maya')" style="flex:1;">💳 Maya</button>
+</div>
+
+<h3 style="margin-top:15px;">Payment: <span id="selectedPayment">Cash</span></h3>
+
+<input type="number" id="customerCash" placeholder="Customer Cash" oninput="calculateChange()">
+
+<h2 style="margin-top:15px;">Change: <span id="changeAmount">₱0</span></h2>
+
+<button onclick="checkoutOrder()" style="width:100%;margin-top:15px;">✅ Checkout</button>
+
+</div>
+</div>
+</div>
+
+<div id="inventorySection" class="content-section">
+<div class="card">
+<h2>📦 Inventory</h2>
+
+<input type="text" id="itemName" placeholder="Item Name">
+<input type="text" id="itemBarcode" placeholder="Barcode">
+<input type="number" id="itemPrice" placeholder="Selling Price">
+<input type="number" id="itemCost" placeholder="Cost Price">
+<input type="number" id="itemQty" placeholder="Quantity">
+
+<button onclick="addItem()" style="width:100%;margin-top:15px;">Add Item</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Barcode</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="inventoryTable"></tbody>
+</table>
+</div>
+</div>
+
+<div id="paymentSection" class="content-section">
+<div class="card">
+<h2>💳 Online Payments</h2>
+<table>
+<thead>
+<tr>
+<th>Payment</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="paymentTable"></tbody>
+</table>
+</div>
+</div>
+
+<div id="analyticsSection" class="content-section">
+<div class="card">
+<h2>📈 Business Insights</h2>
+<div id="analyticsContent"></div>
+</div>
+</div>
+
+<div id="settingsSection" class="content-section">
+<div class="card">
+<h2>⚙ Settings</h2>
+<input type="text" id="newUser" placeholder="New Username">
+<input type="password" id="newPass" placeholder="New Password">
+<button onclick="changeLogin()" style="width:100%;margin-top:15px;">Save Login</button>
+<button onclick="resetData()" style="width:100%;margin-top:15px;background:#8b0000;">Reset All Data</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
+let sales = JSON.parse(localStorage.getItem('sales')) || [];
+let currentCart = [];
+let selectedPayment = 'Cash';
+let loginUser = localStorage.getItem('loginUser') || 'admin';
+let loginPass = localStorage.getItem('loginPass') || 'admin123';
+
+function login(){
+const user=document.getElementById('username').value;
+const pass=document.getElementById('password').value;
+
+if(user===loginUser && pass===loginPass){
+document.getElementById('loginSection').style.display='none';
+document.getElementById('mainWebsite').style.display='block';
+showSection('dashboardHome');
+updateDashboard();
+loadInventory();
+loadPayments();
+loadAnalytics();
+}else{
+alert('Wrong Login');
+}
+}
+
+function logout(){
+document.getElementById('mainWebsite').style.display='none';
+document.getElementById('loginSection').style.display='flex';
+}
+
+function showSection(id){
+document.querySelectorAll('.content-section').forEach(section=>{
+section.style.display='none';
+});
+document.getElementById(id).style.display='block';
+}
+
+function addItem(){
+const item={
+name:document.getElementById('itemName').value,
+barcode:document.getElementById('itemBarcode').value,
+price:Number(document.getElementById('itemPrice').value),
+cost:Number(document.getElementById('itemCost').value),
+qty:Number(document.getElementById('itemQty').value),
+sold:0
+};
+
+inventory.push(item);
+localStorage.setItem('inventory',JSON.stringify(inventory));
+loadInventory();
+updateDashboard();
+}
+
+function loadInventory(){
+const table=document.getElementById('inventoryTable');
+table.innerHTML='';
+
+inventory.forEach((item,index)=>{
+
+const lowStock=item.qty<=5 ? 'low-stock' : '';
+
+table.innerHTML += `
+<tr>
+<td>${item.name}</td>
+<td>${item.barcode}</td>
+<td>₱${item.price}</td>
+<td class="${lowStock}">${item.qty}</td>
+<td>
+<button onclick="editItem(${index})">✏ Edit</button>
+<button onclick="deleteItem(${index})" style="background:#8b0000;margin-left:5px;">🗑 Delete</button>
+</td>
+</tr>
+`;
+});
+}
+
+function editItem(index){
+const item=inventory[index];
+
+const newName=prompt('Edit Name',item.name);
+const newPrice=prompt('Edit Price',item.price);
+const newQty=prompt('Edit Quantity',item.qty);
+
+if(newName!==null) item.name=newName;
+if(newPrice!==null) item.price=Number(newPrice);
+if(newQty!==null) item.qty=Number(newQty);
+
+localStorage.setItem('inventory',JSON.stringify(inventory));
+loadInventory();
+}
+
+function deleteItem(index){
+if(confirm('Delete item?')){
+inventory.splice(index,1);
+localStorage.setItem('inventory',JSON.stringify(inventory));
+loadInventory();
+}
+}
+
+function setPayment(method){
+selectedPayment=method;
+document.getElementById('selectedPayment').innerText=method;
+}
+
+function startOrder(){
+currentCart=[];
+document.getElementById('cartArea').style.display='block';
+document.getElementById('cartTable').innerHTML='';
+document.getElementById('grandTotal').innerText='₱0';
+document.getElementById('changeAmount').innerText='₱0';
+document.getElementById('scanBarcode').value='';
+document.getElementById('customerCash').value='';
+document.getElementById('scanBarcode').focus();
+}
+
+function scanItem(){
+const barcode=document.getElementById('scanBarcode').value;
+const item=inventory.find(i=>i.barcode===barcode);
+
+if(item){
+const existing=currentCart.find(i=>i.barcode===barcode);
+
+if(existing){
+existing.qty++;
+existing.total=existing.qty*existing.price;
+}else{
+currentCart.push({
+name:item.name,
+barcode:item.barcode,
+price:item.price,
+cost:item.cost,
+qty:1,
+total:item.price
+});
+}
+
+renderCart();
+document.getElementById('scanBarcode').value='';
+}
+}
+
+function renderCart(){
+const table=document.getElementById('cartTable');
+table.innerHTML='';
+
+let total=0;
+
+currentCart.forEach(item=>{
+
+total+=item.total;
+
+table.innerHTML += `
+<tr>
+<td>${item.name}</td>
+<td>
+<button onclick="decreaseQty('${item.barcode}')">-</button>
+${item.qty}
+<button onclick="increaseQty('${item.barcode}')">+</button>
+</td>
+<td>₱${item.price}</td>
+<td>₱${item.total}</td>
+<td>
+<button onclick="removeCartItem('${item.barcode}')" style="background:#8b0000;">Remove</button>
+</td>
+</tr>
+`;
+});
+
+document.getElementById('grandTotal').innerText='₱'+total;
+calculateChange();
+}
+
+function increaseQty(barcode){
+const item=currentCart.find(i=>i.barcode===barcode);
+item.qty++;
+item.total=item.qty*item.price;
+renderCart();
+}
+
+function decreaseQty(barcode){
+const item=currentCart.find(i=>i.barcode===barcode);
+item.qty--;
+
+if(item.qty<=0){
+removeCartItem(barcode);
+}else{
+item.total=item.qty*item.price;
+}
+
+renderCart();
+}
+
+function removeCartItem(barcode){
+currentCart=currentCart.filter(i=>i.barcode!==barcode);
+renderCart();
+}
+
+function calculateChange(){
+const cash=Number(document.getElementById('customerCash').value);
+const total=Number(document.getElementById('grandTotal').innerText.replace('₱',''));
+document.getElementById('changeAmount').innerText='₱'+(cash-total);
+}
+
+function checkoutOrder(){
+if(currentCart.length===0){
+alert('No Items');
+return;
+}
+
+const date=new Date().toLocaleString();
+
+currentCart.forEach(item=>{
+const inventoryItem=inventory.find(i=>i.barcode===item.barcode);
+
+inventoryItem.qty-=item.qty;
+inventoryItem.sold+=item.qty;
+
+sales.push({
+name:item.name,
+amount:item.total,
+payment:selectedPayment,
+date:date,
+profit:(item.price-item.cost)*item.qty
+});
+});
+
+localStorage.setItem('inventory',JSON.stringify(inventory));
+localStorage.setItem('sales',JSON.stringify(sales));
+
+alert('Order Completed');
+
+currentCart=[];
+document.getElementById('cartArea').style.display='none';
+
+loadInventory();
+updateDashboard();
+loadPayments();
+loadAnalytics();
+}
+
+function updateDashboard(){
+let totalSales=0;
+let totalProfit=0;
+let lowStock=0;
+
+sales.forEach(sale=>{
+totalSales+=sale.amount;
+totalProfit+=sale.profit;
+});
+
+inventory.forEach(item=>{
+if(item.qty<=5){
+lowStock++;
+}
+});
+
+document.getElementById('salesTotal').innerText='₱'+totalSales;
+document.getElementById('profitTotal').innerText='₱'+totalProfit;
+document.getElementById('lowStockCount').innerText=lowStock;
+
+const bestTable=document.getElementById('bestSellingTable');
+bestTable.innerHTML='';
+
+inventory.sort((a,b)=>b.sold-a.sold);
+
+inventory.slice(0,5).forEach(item=>{
+bestTable.innerHTML += `
+<tr>
+<td>${item.name}</td>
+<td>${item.sold}</td>
+</tr>
+`;
+});
+}
+
+function loadPayments(){
+const table=document.getElementById('paymentTable');
+table.innerHTML='';
+
+sales.forEach(sale=>{
+if(sale.payment==='GCash' || sale.payment==='Maya'){
+table.innerHTML += `
+<tr>
+<td>${sale.payment}</td>
+<td>₱${sale.amount}</td>
+<td>${sale.date}</td>
+</tr>
+`;
+}
+});
+}
+
+function loadAnalytics(){
+const analytics=document.getElementById('analyticsContent');
+
+const unsold=inventory.filter(item=>item.sold===0);
+
+analytics.innerHTML=`
+<h3>📉 Slow Moving Items</h3>
+${unsold.map(item=>`<p>${item.name}</p>`).join('') || '<p>None</p>'}
+`;
+}
+
+function changeLogin(){
+loginUser=document.getElementById('newUser').value;
+loginPass=document.getElementById('newPass').value;
+
+localStorage.setItem('loginUser',loginUser);
+localStorage.setItem('loginPass',loginPass);
+
+alert('Login Updated');
+}
+
+function resetData(){
+const pass=prompt('Enter Password');
+
+if(pass===loginPass){
+localStorage.clear();
+location.reload();
+}else{
+alert('Wrong Password');
+}
+}
+</script>
+
+</body>
+</html>
